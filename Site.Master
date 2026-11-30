@@ -1,0 +1,545 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Asemukele_Funeral_Services.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Asemukele Funeral Service</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #111111;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .center-dot {
+            width: 20px;
+            height: 20px;
+            background-color: #DAA520; 
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(218, 165, 32, 0.8);
+            z-index: 2;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotateDoves 2.5s linear infinite;
+        }
+
+        @keyframes rotateDoves {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .dove {
+            position: absolute;
+            color: #ffffff;
+            font-size: 2.6rem;
+            filter: drop-shadow(0 0 6px rgba(218, 165, 32, 0.6));
+        }
+
+        .dove-1 {
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .dove-2 {
+            bottom: 10%;
+            right: 5%;
+            transform: translate(50%, 50%) rotate(75deg);
+        }
+
+        .dove-3 {
+            bottom: 10%;
+            left: 5%;
+            transform: translate(-50%, 50%) rotate(195deg);
+        }
+
+        .loader-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .bg-warning-custom {
+            background-color: #d49b28 !important;
+            padding: 10px 20px;
+        }
+
+.brand-logo {
+    height: 45px;
+    width: auto;
+}
+
+.brand-text {
+    font-weight: 800;
+    color: #000;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.navbar-menu {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-menu .nav-link {
+    color: #000 !important;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 12px;
+}
+
+@media (max-width: 991px) {
+    .navbar-menu {
+        flex-direction: column;
+        width: 100%;
+        padding-top: 15px;
+    }
+    
+    .navbar-menu .nav-link {
+        display: block;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+}
+.sf-footer {
+    --sf-bg: #0a0a0a;
+    --sf-accent: #DAA520;
+    --sf-text: #e0e0e0;
+    background: var(--sf-bg);
+    color: var(--sf-text);
+    border-top: 2px solid var(--sf-accent);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    padding: 56px 0 24px;
+}
+.sf-footer * { box-sizing: border-box; }
+.sf-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 48px;
+}
+.sf-footer h3 {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 6px 0 0;
+    padding-bottom: 14px;
+    position: relative;
+    border-bottom: 1px solid rgba(218, 165, 32, 0.3);
+}
+.sf-footer h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 56px;
+    height: 2px;
+    background: var(--sf-accent);
+}
+.sf-logo { height: 90px; width: auto; display: block; margin: 0 0 16px; }
+.sf-about p { margin: 0; }
+.sf-links {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+}
+.sf-links a { color: var(--sf-text); text-decoration: none; text-transform: uppercase; font-size: 14px; }
+.sf-links a:hover, .sf-links a:focus-visible { color: var(--sf-accent); text-decoration: underline; outline: none; }
+.sf-contact p { margin: 20px 0 0; }
+.sf-contact strong { color: #fff; }
+.sf-contact a { color: var(--sf-text); text-decoration: none; }
+.sf-contact a:hover { color: var(--sf-accent); }
+.sf-social { display: flex; gap: 10px; margin-top: 22px; }
+.sf-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--sf-accent);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+.sf-social a:hover, .sf-social a:focus-visible { background: #fff; outline: 2px solid var(--sf-accent); }
+.sf-copy {
+    max-width: 1140px;
+    margin: 36px auto 0;
+    padding: 20px 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    color: #a0a0a0;
+}
+@media (max-width: 900px) { .sf-wrap { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 420px) { .sf-links { grid-template-columns: 1fr; } }
+
+
+     #ai-chat-btn-toggle {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #d4af37, #b8860b);
+        border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        cursor: pointer;
+        z-index: 999999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #ai-chat-btn-toggle:hover { transform: scale(1.08); }
+    #ai-chat-popup {
+        position: fixed;
+        bottom: 95px;
+        right: 25px;
+        width: 350px;
+        height: 480px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        display: none;
+        flex-direction: column;
+        z-index: 999999;
+        overflow: hidden;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        border: 1px solid #ddd;
+    }
+    .ai-top-bar {
+        background: #1a1a1a;
+        color: #fff;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #d4af37;
+    }
+    .ai-top-bar h4 { margin: 0; font-size: 14px; color: #d4af37; font-weight: bold; }
+    .ai-top-bar button { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
+    .ai-chat-body { flex: 1; padding: 14px; overflow-y: auto; background: #f9f9f9; display: flex; flex-direction: column; gap: 10px; }
+    .ai-bubble { max-width: 85%; padding: 10px 12px; font-size: 12.5px; line-height: 1.4; border-radius: 12px; }
+    .ai-bot { background: #ffffff; color: #222; align-self: flex-start; border: 1px solid #e0e0e0; }
+    .ai-user { background: #1a1a1a; color: #fff; align-self: flex-end; }
+    .ai-bottom-bar { padding: 10px; background: #fff; border-top: 1px solid #eee; display: flex; gap: 6px; }
+    #ai-input-text { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 20px; font-size: 12.5px; outline: none; }
+    #ai-input-text:focus { border-color: #d4af37; }
+    #ai-btn-submit { background: #d4af37; border: none; border-radius: 50%; width: 35px; height: 35px; cursor: pointer; font-weight: bold; }
+
+    </style>
+
+</head>
+
+<body>
+<div id="pageLoader" class="loader-overlay">
+    <div class="loader-container">
+        <div class="center-dot"></div>
+
+        <div class="orbit-ring">
+            <i class="fa-solid fa-dove dove dove-1"></i>
+            <i class="fa-solid fa-dove dove dove-2"></i>
+            <i class="fa-solid fa-dove dove dove-3"></i>
+        </div>
+    </div>
+</div>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+<nav class="navbar navbar-expand-lg shadow-sm py-1" style="background-color: #DAA520; border-bottom: 2px solid #b8860b;">
+    <div class="container-fluid px-3 px-md-4">
+        <a class="navbar-brand d-flex align-items-center fw-bold text-black fs-5" runat="server" href="~/">
+            <img src="~/Images/Asemukele Logo.png" runat="server" alt="Asemukele Logo" style="height: 150px; width: 150px;" class="me-3" />
+            <span style="letter-spacing: 0px;">ASEMUKELE FUNERAL SERVICES</span>
+        </a>
+        
+        <button type="button" class="navbar-toggler border-black" data-bs-toggle="collapse" data-bs-target="#navbarContent" 
+                title="Toggle navigation" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto me-auto gap-2 gap-md-4">
+                <li class="nav-item">
+                    <a class="nav-link text-black fw-semibold px-2" runat="server" href="~/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black fw-semibold px-2" runat="server" href="~/About">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black fw-semibold px-2" runat="server" href="~/Contact">Contact</a>
+                </li>
+                <% if (Asemukele_Funeral_Services.Security.IsSignedIn) { %>
+                <li class="nav-item">
+                    <a class="nav-link text-black fw-semibold px-2" href="<%= ResolveUrl(Asemukele_Funeral_Services.Security.CurrentRole == "Client" ? "~/CustomerHome.aspx" : "~/Employee.aspx") %>">My Portal</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black fw-semibold px-2" href="<%= ResolveUrl("~/Account/Logout.aspx") %>">Log out (<%: Asemukele_Funeral_Services.Security.CurrentName %>)</a>
+                </li>
+                <% } else { %>
+                <li class="nav-item">
+                    <a class="nav-link text-black fw-semibold px-2" href="<%= ResolveUrl("~/Account/Register") %>">Register</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black fw-semibold px-2" href="<%= ResolveUrl("~/Account/Login") %>">Log in</a>
+                </li>
+                <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>
+                <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <footer class="sf-footer">
+            <div class="sf-wrap">
+
+                <div class="sf-about">
+                    <img runat="server" class="sf-logo" src="~/Images/Asemukele Logo.png" alt="Asemukele Funeral Service" />
+                    <p>Asemukele Funeral Service is here to assist you with policy registration, claim processing, and general inquiries. We serve families in uMnambithi (Ladysmith) with dignity and care.</p>
+                </div>
+
+                <nav aria-label="Quick links">
+                    <h3>Quick Links</h3>
+                    <ul class="sf-links">
+                        <li><a runat="server" href="~/">Home</a></li>
+                        <li><a runat="server" href="~/About">About Us</a></li>
+                        <li><a runat="server" href="~/Contact">Contact Us</a></li>
+                        <li><a runat="server" href="~/Account/Register">Register</a></li>
+                        <li><a runat="server" href="~/Account/Login">Log in</a></li>
+                    </ul>
+                </nav>
+
+                <div class="sf-contact">
+                    <h3>Contact Info</h3>
+                    <p><strong>Office:</strong> Office No. 1, 76 Illing Road, uMnambithi (Ladysmith)</p>
+                    <p><strong>Call us:</strong><br />
+                        <a href="tel:+27601679354">+27 60 167 9354</a><br />
+                        <a href="tel:+27734940963">+27 73 494 0963</a></p>
+                    <p><strong>Email:</strong><br /><a href="mailto:asemukele@outlook.com">asemukele@outlook.com</a></p>
+                </div>
+
+            </div>
+            <div class="sf-copy">&copy; <%: DateTime.Now.Year %> Asemukele Funeral Services. All rights reserved.</div>
+        </footer>
+    </form>
+
+    <div id="ai-chat-popup">
+    <div class="ai-top-bar">
+        <h4>✦ Asemukele AI Assistant</h4>
+        <button type="button" onclick="toggleAIChat()">&times;</button>
+    </div>
+    <div class="ai-chat-body" id="ai-chat-body">
+        <div class="ai-bubble ai-bot">
+            Hello! I am your <strong>Asemukele Virtual Assistant</strong>. How can I help you with our funeral covers or burial services today?
+        </div>
+    </div>
+    <div class="ai-bottom-bar">
+        <input type="text" id="ai-input-text" placeholder="Type a message..." onkeydown="if(event.key==='Enter') executeAIQuery();" />
+        <button type="button" id="ai-btn-submit" onclick="executeAIQuery()">➤</button>
+    </div>
+</div>
+
+<button type="button" id="ai-chat-btn-toggle" onclick="toggleAIChat()" title="Chat with AI Assistant">
+    <span style="font-size: 24px; color: #fff;">💬</span>
+</button>
+
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+
+<script type="text/javascript">
+    var MINIMUM_LOADER_TIME = 1500;
+    var pageStartTime = new Date().getTime();
+
+    function hidePageLoader() {
+        var loader = document.getElementById("pageLoader");
+        if (loader) {
+            var elapsedTime = new Date().getTime() - pageStartTime;
+            var remainingTime = MINIMUM_LOADER_TIME - elapsedTime;
+
+            if (remainingTime > 0) {
+                setTimeout(function () {
+                    loader.classList.add("loader-hidden");
+                }, remainingTime);
+            } else {
+                loader.classList.add("loader-hidden");
+            }
+        }
+    }
+
+    function showPageLoader() {
+        var loader = document.getElementById("pageLoader");
+        if (loader) {
+            pageStartTime = new Date().getTime();
+            loader.classList.remove("loader-hidden");
+        }
+    }
+
+    window.addEventListener("load", function () {
+        hidePageLoader();
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var form = document.forms[0];
+        if (form) {
+            form.addEventListener("submit", function () {
+                showPageLoader();
+            });
+        }
+
+        if (typeof (Sys) !== 'undefined' && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+
+            prm.add_beginRequest(function () {
+                showPageLoader();
+            });
+
+            prm.add_endRequest(function () {
+                hidePageLoader();
+            });
+        }
+    });
+    
+</script>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+     <script>
+// 1. Toggle Chat Window
+function toggleAIChat() {
+    var box = document.getElementById('ai-chat-popup');
+    box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'flex' : 'none';
+    if (box.style.display === 'flex') {
+        document.getElementById('ai-input-text').focus();
+    }
+}
+
+// 2. Send Message to C# AIChatHandler
+async function executeAIQuery() {
+    var input = document.getElementById('ai-input-text');
+    var query = input.value.trim();
+    if (!query) return;
+
+    // Display user message on screen
+    addBubble(query, 'ai-user');
+    input.value = '';
+
+    // Display "Thinking" animation
+    var loadId = 'load-' + Date.now();
+    addBubble("<em id='" + loadId + "'>✦ Consulting Asemukele System...</em>", 'ai-bot');
+
+    try {
+        // Calls your C# AIChatHandler on Azure
+        const response = await fetch('<%= ResolveUrl("~/AIChatHandler.ashx") %>', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: query })
+        });
+
+        if (!response.ok) {
+            throw new Error("Server status: " + response.status);
+        }
+
+        const data = await response.json();
+        var el = document.getElementById(loadId);
+
+        if (el && el.parentElement) {
+            // Formats OpenAI's response (converts **bold** and newlines to HTML)
+            var formattedReply = data.reply
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+
+            el.parentElement.innerHTML = formattedReply;
+        }
+    } catch (error) {
+        console.error("Chat error:", error);
+        var el = document.getElementById(loadId);
+        if (el && el.parentElement) {
+            el.parentElement.innerHTML = "DEBUG: " + error.message;
+        }
+    }
+}
+
+// 3. Helper to append messages to chat window
+function addBubble(content, className) {
+    var body = document.getElementById('ai-chat-body');
+    var div = document.createElement('div');
+    div.className = 'ai-bubble ' + className;
+    div.innerHTML = content;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+}
+     </script>
+
+</body>
+</html>
